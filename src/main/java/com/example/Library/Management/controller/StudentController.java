@@ -1,6 +1,7 @@
 package com.example.Library.Management.controller;
 import com.example.Library.Management.dto.StudentRequestDTO;
 import com.example.Library.Management.dto.StudentResponseDTO;
+import com.example.Library.Management.exception.StudentNotFoundException;
 import com.example.Library.Management.service.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,8 +27,12 @@ public class StudentController {
 
     @GetMapping("/{studId}")
     public ResponseEntity<StudentResponseDTO> findStudent(@PathVariable int studId) {
-        StudentResponseDTO dto = studentService.findStudent(studId);
-        return ResponseEntity.ok(dto);
+        try{
+            StudentResponseDTO dto = studentService.findStudent(studId);
+            return ResponseEntity.ok(dto);
+        } catch (StudentNotFoundException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @GetMapping("/getall")
