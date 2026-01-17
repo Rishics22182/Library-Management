@@ -84,6 +84,12 @@ public class StudentServiceImpl implements StudentService{
         return toStudentResponseDTO(student);
     }
 
+    @Override
+    public String deleteById(int studId) {
+        studentRepo.deleteById(studId);
+        return "Student deleted successfully.";
+    }
+
     private StudentResponseDTO toStudentResponseDTO(Student student) {
         if (student == null) return null;
 

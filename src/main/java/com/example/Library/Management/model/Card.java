@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(name = "card")
@@ -28,6 +30,9 @@ public class Card {
     @OneToOne
     @JoinColumn
     Student student;
+
+    @OneToMany(mappedBy = "cards")
+    private List<Transaction> issueBook= new ArrayList<>();
 
     public Card() {
     }
@@ -87,5 +92,13 @@ public class Card {
 
     public void setStudent(Student student) {
         this.student = student;
+    }
+
+    public List<Transaction> getIssueBook() {
+        return issueBook;
+    }
+
+    public void setIssueBook(List<Transaction> issueBook) {
+        this.issueBook = issueBook;
     }
 }

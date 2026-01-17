@@ -9,12 +9,9 @@ import java.util.List;
 
 public interface StudentService {
     String addStudent(StudentRequestDTO dto) throws ParseException;
-
     StudentResponseDTO findStudent(int studId);
-
     List<StudentResponseDTO> findAll();
-
     StudentResponseDTO updateMobile(int studId, String mobileno);
-
     StudentResponseDTO findByMail(String mail);
+    String deleteById(int studId);
 }
