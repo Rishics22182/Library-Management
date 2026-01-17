@@ -30,7 +30,7 @@ public class BookServiceImpl implements BookService{
         book.setName(dto.getName());
         book.setPages(dto.getPages());
         book.setGenre(dto.getGenre());
-        book.setPrice(dto.getPrice());
+        book.setRentPrice(dto.getPrice());
         book.setAuthor(author);
 
         bookRepo.save(book);
@@ -76,7 +76,7 @@ public class BookServiceImpl implements BookService{
         dto.setName(book.getName());
         dto.setPages(book.getPages());
         dto.setGenre(book.getGenre());
-        dto.setPrice(book.getPrice());
+        dto.setPrice(book.getRentPrice());
 
         Author author = book.getAuthor();
         if (author != null) {

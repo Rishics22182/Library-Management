@@ -73,7 +73,7 @@ public class AuthorServiceImpl implements AuthorService{
                 br.setName(book.getName());
                 br.setPages(book.getPages());
                 br.setGenre(book.getGenre());
-                br.setPrice(book.getPrice());
+                br.setPrice(book.getRentPrice());
                 br.setAuthorId(author.getAuthId());
                 br.setAuthorName(author.getAuthname());
                 bookDtos.add(br);

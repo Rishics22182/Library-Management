@@ -22,7 +22,7 @@ public class Book {
     @JoinColumn
     private Author author;
 
-    private double price;
+    private double rentPrice;
 
     @OneToMany(mappedBy = "book")
     private List<Transaction> transactions = new ArrayList<>();
@@ -30,13 +30,13 @@ public class Book {
     public Book() {
     }
 
-    public Book(int bookId, String name, int pages, Genre genre, Author author, double price, List<Transaction> transactions) {
+    public Book(int bookId, String name, int pages, Genre genre, Author author, double rentPrice, List<Transaction> transactions) {
         this.bookId = bookId;
         this.name = name;
         this.pages = pages;
         this.genre = genre;
         this.author = author;
-        this.price = price;
+        this.rentPrice = rentPrice;
         this.transactions = transactions;
     }
 
@@ -88,11 +88,11 @@ public class Book {
         this.transactions = transactions;
     }
 
-    public double getPrice() {
-        return price;
+    public double getRentPrice() {
+        return rentPrice;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setRentPrice(double rentPrice) {
+        this.rentPrice = rentPrice;
     }
 }

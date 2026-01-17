@@ -1,6 +1,7 @@
 package com.example.Library.Management.model;
 
 import com.example.Library.Management.enums.TransactionStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -15,15 +16,20 @@ public class Transaction {
 
     @Enumerated(EnumType.STRING)
     TransactionStatus transactionStatus;
-    @CreationTimestamp
 
+    @CreationTimestamp
     private Date issueDate;
+
+
+
     @ManyToOne
     @JoinColumn
+    @JsonIgnore
     private Card card;
 
     @ManyToOne
     @JoinColumn
+    @JsonIgnore
     private Book book;
 
     private double amount;

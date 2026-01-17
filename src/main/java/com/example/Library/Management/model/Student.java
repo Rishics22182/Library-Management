@@ -1,6 +1,7 @@
 package com.example.Library.Management.model;
 
 import com.example.Library.Management.enums.Department;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -18,6 +19,7 @@ public class Student {
     private Department department;
 
     @OneToOne(mappedBy = "student",cascade = CascadeType.ALL)
+    @JsonIgnore
     Card card;
 
     public Student(){

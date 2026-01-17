@@ -1,6 +1,7 @@
 package com.example.Library.Management.model;
 
 import com.example.Library.Management.enums.Status;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -10,7 +11,7 @@ import java.util.Date;
 import java.util.List;
 
 @Entity
-@Table(name = "card")
+@Table(name = "cards")
 public class Card {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,9 +30,11 @@ public class Card {
 
     @OneToOne
     @JoinColumn
+    @JsonIgnore
     Student student;
 
-    @OneToMany(mappedBy = "cards")
+    @OneToMany(mappedBy = "card")
+    @JsonIgnore
     private List<Transaction> issueBook= new ArrayList<>();
 
     public Card() {
